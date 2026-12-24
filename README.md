@@ -4,7 +4,7 @@
 [![View Resume](https://img.shields.io/badge/View%20Resume-HTML-blue?logo=google-chrome)](https://mm-camelcase.github.io/resume/resume.html)
 [![Download PDF](https://img.shields.io/badge/Download-PDF-red?logo=adobe-acrobat-reader)](https://mm-camelcase.github.io/resume/resume.pdf)
 
-This repository automatically builds and publishes my resume in **multiple formats** — HTML, PDF, and DOCX — using **GitHub Actions**.
+This repository automatically builds and publishes my resume in **multiple formats** — HTML, PDF, DOCX, and Markdown — using **GitHub Actions**.
 
 ## 🚀 How It Works
 
@@ -18,10 +18,11 @@ Every time a change is pushed to the `main` branch:
    - **DOCX**: From `cv.md` using a Word template (`templates/style.docx`)
    - **HTML**: From `cv.md` styled with `styles/cv.css`
    - **PDF**: From the generated HTML (for better styling control)
+   - **Markdown**: From `cv.md` with the Pandoc-only syntax removed, for AI agents and crawlers
 4. **Upload artifacts**:
    - The generated files are stored as GitHub Actions artifacts.
 5. **Deploy to GitHub Pages**:
-   - Publishes `resume.html`, `resume.pdf`, and `resume.docx` to [GitHub Pages](https://mm-camelcase.github.io/resume/).
+   - Publishes `resume.html`, `resume.pdf`, `resume.docx`, and [`resume.md`](https://camelcase.club/resume/resume.md) to [GitHub Pages](https://mm-camelcase.github.io/resume/).
 6. **Sync source Markdown to the camelcase-agent knowledge base**:
    - Uploads the raw `cv.md` source file to `s3://camelcase-agent-kb-966412459053/cv.md`.
 
@@ -66,7 +67,7 @@ On every push to `main`, the GitHub Actions workflow uploads the source CV Markd
 s3://camelcase-agent-kb-966412459053/cv.md
 ```
 
-Only the raw UTF-8 Markdown from `cv.md` is uploaded to this bucket. Generated HTML, PDF, and DOCX artifacts are not uploaded to the camelcase-agent knowledge-base bucket.
+Only the raw UTF-8 Markdown from `cv.md` is uploaded to this bucket. Generated HTML, PDF, DOCX, and Markdown artifacts are not uploaded to the camelcase-agent knowledge-base bucket.
 
 The workflow uses GitHub Actions OIDC via `aws-actions/configure-aws-credentials`. The role ARN is stored in the GitHub repository secret `AWS_ROLE_TO_ASSUME`.
 
