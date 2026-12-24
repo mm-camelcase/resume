@@ -34,12 +34,21 @@ jobs:
       - name: Copy styles to dist
         run: cp styles/cv.css dist/
 
+      # The page title and language are for search engines and screen readers.
+      # A language switches on automatic hyphenation in the default Pandoc
+      # styles, which would move the line breaks in the PDF, so it is turned
+      # back off. The body of the page is unchanged.
       - name: Generate HTML 
         run: |
           pandoc cv.md -o dist/cv.html \
             --standalone \
             --css=cv.css \
-            --variable header-includes='<link rel="alternate" type="text/markdown" href="resume.md">'
+            --metadata pagetitle="Mark Mitchell | CV" \
+            --metadata lang=en \
+            --variable header-includes='<link rel="alternate" type="text/markdown" href="resume.md">' \
+            --variable header-includes='<link rel="canonical" href="https://camelcase.club/resume/resume.html">' \
+            --variable header-includes='<meta name="description" content="CV of Mark Mitchell, Platform and AI Engineer. 25+ years across Java, cloud, DevOps and security. Based in Ireland, works remotely.">' \
+            --variable header-includes='<style>body{hyphens:manual}</style>'
 
       - name: Generate PDF from styled HTML
         run: |
@@ -99,6 +108,8 @@ jobs:
         run: |
           mkdir -p deploy-dir/resume
           cp dist/cv.html deploy-dir/resume/resume.html
+          # So that /resume/ opens the CV. Its canonical link points at resume.html.
+          cp dist/cv.html deploy-dir/resume/index.html
           cp dist/cv.pdf deploy-dir/resume/resume.pdf
           cp dist/cv.docx deploy-dir/resume/resume.docx
           cp dist/cv.md deploy-dir/resume/resume.md

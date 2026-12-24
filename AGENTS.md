@@ -17,7 +17,7 @@ git diff --word-diff versions/cv-YYYY-MM-DD.md cv.md
 
 - The live CV pipeline is `.github/workflows/build-cv.yml`.
 - Pushing to `main` triggers the pipeline automatically.
-- The workflow builds `cv.md` into HTML, PDF, and DOCX, then publishes them to GitHub Pages at `https://mm-camelcase.github.io/resume/`.
+- The workflow builds `cv.md` into HTML, PDF, DOCX and portable Markdown, then publishes them to GitHub Pages at `https://camelcase.club/resume/` (`resume.html`, `resume.pdf`, `resume.docx`, `resume.md`, and `index.html` as a copy of the HTML).
 - When `AWS_ROLE_TO_ASSUME` is configured in GitHub secrets, the workflow also uploads the raw `cv.md` source to `s3://camelcase-agent-kb-966412459053/cv.md`.
 - To make CV updates go live, commit the archive and `cv.md` changes, then push `main` to `origin`.
 
