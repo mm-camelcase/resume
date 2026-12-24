@@ -34,10 +34,8 @@ jobs:
       - name: Copy styles to dist
         run: cp styles/cv.css dist/
 
-      # The page title and language are for search engines and screen readers.
-      # A language switches on automatic hyphenation in the default Pandoc
-      # styles, which would move the line breaks in the PDF, so it is turned
-      # back off. The body of the page is unchanged.
+      # The page title, language, description and canonical link are for search
+      # engines and screen readers. They change the head of the page only.
       - name: Generate HTML 
         run: |
           pandoc cv.md -o dist/cv.html \
@@ -47,8 +45,7 @@ jobs:
             --metadata lang=en \
             --variable header-includes='<link rel="alternate" type="text/markdown" href="resume.md">' \
             --variable header-includes='<link rel="canonical" href="https://camelcase.club/resume/resume.html">' \
-            --variable header-includes='<meta name="description" content="CV of Mark Mitchell, Platform and AI Engineer. 25+ years across Java, cloud, DevOps and security. Based in Ireland, works remotely.">' \
-            --variable header-includes='<style>body{hyphens:manual}</style>'
+            --variable header-includes='<meta name="description" content="CV of Mark Mitchell, Platform and AI Engineer. 25+ years across Java, cloud, DevOps and security. Based in Ireland, works remotely.">'
 
       - name: Generate PDF from styled HTML
         run: |
