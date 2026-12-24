@@ -38,7 +38,8 @@ jobs:
         run: |
           pandoc cv.md -o dist/cv.html \
             --standalone \
-            --css=cv.css
+            --css=cv.css \
+            --variable header-includes='<link rel="alternate" type="text/markdown" href="resume.md">'
 
       - name: Generate PDF from styled HTML
         run: |
@@ -53,6 +54,17 @@ jobs:
             --print-to-pdf-no-header \
             --print-to-pdf="$(pwd)/dist/cv.pdf" \
             "$HTML_URI"
+
+      # AI agents and crawlers read Markdown better than PDF. This strips the
+      # Pandoc-only syntax (::: divs, custom-style attributes) and leaves the
+      # rest of cv.md exactly as written.
+      - name: Generate portable Markdown
+        run: |
+          sed -E \
+            -e 's/^:::.*$//' \
+            -e 's/\[([^][]*)\]\{custom-style=[^}]*\}/\1/g' \
+            -e 's/[[:space:]]*\{custom-style=[^}]*\}//g' \
+            cv.md | cat -s > dist/cv.md
 
       - name: Upload resume artifacts
         uses: actions/upload-artifact@v7.0.1
@@ -89,6 +101,7 @@ jobs:
           cp dist/cv.html deploy-dir/resume/resume.html
           cp dist/cv.pdf deploy-dir/resume/resume.pdf
           cp dist/cv.docx deploy-dir/resume/resume.docx
+          cp dist/cv.md deploy-dir/resume/resume.md
           cp dist/cv.css deploy-dir/resume/cv.css
       
       - name: Deploy to GitHub Pages
