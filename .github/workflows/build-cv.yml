@@ -61,6 +61,18 @@ jobs:
             --print-to-pdf="$(pwd)/dist/cv.pdf" \
             "$HTML_URI"
 
+      # Runs after the PDF is made, so the PDF and its layout are not affected.
+      # The script only loads Google Analytics when the visitor has already
+      # chosen "Allow" on camelcase.club. See templates/analytics.html.
+      - name: Add visit counting to the HTML page
+        run: |
+          awk 'FNR == NR { snippet = snippet $0 "\n"; next }
+               /<\/head>/ && !done { printf "%s", snippet; done = 1 }
+               { print }' templates/analytics.html dist/cv.html > dist/cv.counted.html
+          test "$(grep -c "cc-analytics" dist/cv.counted.html)" = "1"
+          test "$(grep -c "</head>" dist/cv.counted.html)" = "1"
+          mv dist/cv.counted.html dist/cv.html
+
       # AI agents and crawlers read Markdown better than PDF. This strips the
       # Pandoc-only syntax (::: divs, custom-style attributes) and leaves the
       # rest of cv.md exactly as written.

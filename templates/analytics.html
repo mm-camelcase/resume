@@ -1,0 +1,49 @@
+<!-- Counts a visit to this page in Google Analytics, only when the visitor has already
+     chosen "Allow" on camelcase.club. Both are one site, so the stored choice is shared.
+     With no choice, a refusal, or a browser privacy signal, nothing is loaded or sent. -->
+<script>
+(function () {
+  var id = 'G-L2PW6J7JWV';
+  try {
+    var nav = window.navigator;
+    var dnt = nav.doNotTrack || window.doNotTrack || nav.msDoNotTrack;
+    if (nav.globalPrivacyControl === true || nav.globalPrivacyControl === '1' || dnt === '1' || dnt === 'yes') return;
+    if (window.localStorage.getItem('cc-analytics') !== 'granted') return;
+  } catch (error) {
+    return;
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  window.gtag('js', new Date());
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+  // The same events the main site sends for these links. Only the kind of link is sent.
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.href || '';
+    var repo = /^https?:\/\/(www\.)?github\.com\/mm-camelcase\/([A-Za-z0-9._-]{1,100})\/?$/i.exec(href);
+    var method = null;
+    if (/^mailto:/i.test(href)) method = 'email';
+    else if (/^https?:\/\/([a-z0-9-]+\.)*linkedin\.com(\/|$)/i.test(href)) method = 'linkedin';
+    else if (/^https?:\/\/(www\.)?github\.com\/mm-camelcase\/?$/i.test(href)) method = 'github';
+    if (method) window.gtag('event', 'contact_click', { method: method, location: 'cv' });
+    else if (repo) {
+      var name = repo[2].replace(/\.git$/, '');
+      window.gtag('event', 'repo_click', { repo: name, location: 'cv', content_type: 'repo', content_id: name });
+    }
+  });
+
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(script);
+})();
+</script>
