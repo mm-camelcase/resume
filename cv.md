@@ -9,7 +9,7 @@
 
 ## Summary
 
-AI/software engineer with 25+ years building production systems, now specialising at the intersection of applied AI engineering and compliance governance. Recent work spans multi-cloud RAG pipelines, agentic workflow infrastructure, and AWS Bedrock deployments, layered on deep DevOps/SRE and cloud architecture experience (AWS, Kubernetes, Terraform, ArgoCD). Architectures are designed compliant by default — IAM, SSO and least-privilege access policies built into the platform layer, not retrofitted — informed by hands-on ISO 27001 and SOC 2 governance work. Currently building AI infrastructure and SDLC tooling at a Series A AI startup, alongside a public engineering portfolio (camelcase.club) as a working demonstration of these skills.
+AI/software engineer with 25+ years building production systems, now specialising at the intersection of applied AI engineering and compliance governance. Recent work spans multi-cloud RAG pipelines, agentic workflow infrastructure, and AWS Bedrock deployments, layered on deep DevOps/SRE and cloud architecture experience (AWS, Kubernetes, Terraform, ArgoCD). Architectures are designed compliant by default — IAM, SSO and least-privilege access policies built into the platform layer, not retrofitted — informed by hands-on ISO 27001 and SOC 2 governance work. Currently building AI infrastructure and SDLC tooling at an AI agent platform startup, alongside a public engineering portfolio (camelcase.club) as a working demonstration of these skills.
 
 ## Technical Expertise
 
@@ -31,7 +31,7 @@ AI/software engineer with 25+ years building production systems, now specialisin
 
 ## Professional Experience
 
-### Platform & AI Engineer — Alludium (Series A, AI agent operating system)  
+### Platform & AI Engineer — AI agent platform startup  
 
 **Jul 2025 – Present**
 
