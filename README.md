@@ -1,15 +1,28 @@
-# Resume Builder
+<h1 align="center">Resume Builder</h1>
 
-Builds a CV from one Markdown file, `cv.md`, into HTML, PDF, DOCX and Markdown. GitHub Actions builds and publishes all four on every push to `main`.
+<p align="center">
+  <strong>One Markdown file in, four formats out.</strong><br>
+  Builds a CV from <code>cv.md</code> into HTML, PDF, DOCX and Markdown. GitHub Actions builds and publishes all four on every push to <code>main</code>.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Working. The CV is live at [camelcase.club/resume](https://camelcase.club/resume/). There is no local build: see [Limits](#limits). |
-| **Stack** | Pandoc, headless Chrome, GitHub Actions, GitHub Pages, AWS S3 with OIDC |
-| **Run it** | Nothing to run by hand. A push to `main` builds and publishes. [![Build Resume](https://github.com/mm-camelcase/resume/actions/workflows/build-cv.yml/badge.svg)](https://github.com/mm-camelcase/resume/actions/workflows/build-cv.yml) |
-| **Check it** | No automated check. |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <a href="https://github.com/mm-camelcase/resume/actions/workflows/build-cv.yml"><img alt="Build Resume" src="https://github.com/mm-camelcase/resume/actions/workflows/build-cv.yml/badge.svg"></a>
+  <img alt="Pandoc" src="https://img.shields.io/badge/Pandoc-555555?logo=pandoc&logoColor=white">
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white">
+  <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub_Pages-555555?logo=githubpages&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
+
+**Status:** working. The CV is live at [camelcase.club/resume](https://camelcase.club/resume/). There is no local build: see [Limits](#limits).
+
+**Stack:** Pandoc, headless Chrome, GitHub Actions, GitHub Pages, AWS S3 with OIDC.
 
 ## What it shows
 
