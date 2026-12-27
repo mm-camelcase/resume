@@ -49,7 +49,7 @@ I designed, directed, reviewed and shipped these. Coding agents wrote most of th
 
 **Jul 2025 – Present**
 
-Lead platform engineer and developer for an AI agent product: the platform, releases, observability, security, the core agent tooling, and the set-up that lets coding agents work safely. Joined before there was a platform and built most of its foundation. Coding agents write most of the code, to my design and review.
+Lead platform engineer and developer for an AI agent product. The role is wide: the core agent tooling, the platform, DevOps and SRE, observability, security and compliance, and the set-up that lets coding agents work safely. Joined before there was a platform and built most of its foundation. Coding agents write most of the code, to my design and review.
 
 **Key Achievements:**
 
