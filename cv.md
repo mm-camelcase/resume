@@ -9,7 +9,7 @@
 
 ## Summary
 
-AI/software engineer with 25+ years building production systems, now specialising at the intersection of applied AI engineering and compliance governance. Recent work spans multi-cloud RAG pipelines, agentic workflow infrastructure, and AWS Bedrock deployments, layered on deep DevOps/SRE and cloud architecture experience (AWS, Kubernetes, Terraform, ArgoCD). Architectures are designed compliant by default — IAM, SSO and least-privilege access policies built into the platform layer, not retrofitted — informed by hands-on ISO 27001 and SOC 2 governance work. Currently building AI infrastructure and SDLC tooling at an AI agent platform startup, alongside a public engineering portfolio (camelcase.club) as a working demonstration of these skills.
+Platform & AI Engineer. Wrote production software and infrastructure by hand for 25 years: Java and Spring, then DevOps, SRE and cloud platforms on AWS, Kubernetes and Terraform. Now directs coding agents that write it, and builds the set-up that lets a team do the same safely: isolated runs, spending limits, written rules, review by a second model, human approval and an audit trail. Also builds LLM systems that run in production (RAG, Amazon Bedrock, evals, Langfuse) and makes infrastructure meet ISO 27001 and SOC 2 by building the controls in.
 
 ## Technical Expertise
 
@@ -27,7 +27,7 @@ AI/software engineer with 25+ years building production systems, now specialisin
 
 **Core Development**
 
-- Java (Spring Boot, Spring Security, Spring Cloud, Hibernate), Python (agent-assisted development), JavaScript/TypeScript (React, Angular, Vue.js), REST/GraphQL APIs, microservices & event-driven architecture
+- Java and Spring (Spring Boot, Spring Security, Spring Cloud, Hibernate): 25 years. TypeScript, Python and Go in current work, where coding agents write most of the code to my design and review. REST and GraphQL APIs, microservices and event-driven systems. Frontend with React, Angular and Vue.js
 
 ## Professional Experience
 
