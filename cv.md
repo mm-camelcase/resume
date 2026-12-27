@@ -2,20 +2,34 @@
 
 ::: {custom-style="ContactRight"}
 **Email:** [mark@camelcase.email](mailto:mark@camelcase.email)  
-**Linkedin:** [www.linkedin.com/mmc](https://www.linkedin.com/in/mark-mitchell-camelcase/)  
+**LinkedIn:** [linkedin.com/in/mark-mitchell-camelcase](https://www.linkedin.com/in/mark-mitchell-camelcase/)  
 **Portfolio:** [www.camelcase.club](https://www.camelcase.club/)  
-**Github:** [github.com/mm-camelcase](https://github.com/mm-camelcase)  
+**GitHub:** [github.com/mm-camelcase](https://github.com/mm-camelcase)  
 :::
 
 ## Summary
 
 Platform & AI Engineer. Wrote production software and infrastructure by hand for 25 years: Java and Spring, then cloud platforms on AWS, Kubernetes and Terraform. Now directs coding agents that write it, and builds the set-up that lets a team do the same safely: isolated runs, spending limits, written rules, review by a second model, human approval and an audit trail. Also builds LLM systems that run in production (RAG, Amazon Bedrock, evals, Langfuse) and does hands-on ISO 27001 and SOC 2 work.
 
+## How I Work: Own Projects
+
+- **agentgate** (Go, MCP, Open Policy Agent, AWS STS). A governance gateway between AI coding agents and AWS. The agent holds no cloud keys, policy decides each call, a person approves changes outside a dev account, and every step goes to a hash-chained audit log. Status: works on one machine, tested against faked AWS. No run against a real AWS account is recorded. [github.com/mm-camelcase/agentgate](https://github.com/mm-camelcase/agentgate)
+- **Code factory** (GitHub Actions, Rego, Node.js). A small pipeline that lets a coding agent fix one issue at a time. Written rules, not a model, decide what happens to each change, a second vendor's model reviews it, and the agent cannot write to the repo. Central, and installed per repo. Status: practice mode, with two public runs that anyone can open. [github.com/mm-camelcase/code-factory](https://github.com/mm-camelcase/code-factory) and [camelcase.club/code-factory](https://camelcase.club/code-factory/)
+- **Agent standard.** One standard for how coding agents work in all my repos, each rule with a public source, and a read-only audit that checks every repo against it. It also sets one shape for every README.
+- **The agent on camelcase.club** (Amazon Bedrock, AWS Lambda, Langfuse). Answers questions about this CV from a versioned knowledge base. Tested with a fixed question set, three trials each, marked by a model from another vendor.
+- **weather-bridge-mcp** (Java 21, Spring AI). An MCP server that gives agents weather tools. [github.com/mm-camelcase/weather-bridge-mcp](https://github.com/mm-camelcase/weather-bridge-mcp)
+
+I designed, directed, reviewed and shipped these. Coding agents wrote most of the code, to my design and review.
+
 ## Technical Expertise
 
-**AI & Agentic Systems**
+**Agent Engineering**
 
-- RAG pipelines (Azure Document Intelligence, vector search, LLM tool-calling), AWS Bedrock, multi-cloud AI infrastructure (AWS/Azure), LLM observability (LangFuse), agent-assisted development at scale (parallel agent orchestration)
+- Coding agents run as a team (Claude Code, Codex), with isolated runs, spending limits, fixed checks, review by a second vendor's model, policy gates in Rego (Open Policy Agent), human approval and audit logs. Model Context Protocol (MCP) servers and tools. Shared agent rules (AGENTS.md), audited across repos
+
+**LLM Systems**
+
+- RAG pipelines (Azure Document Intelligence, vector search, tool calling), Amazon Bedrock, multi-cloud AI infrastructure (AWS and Azure), evals (fixed test sets, repeated trials, a judge from a second vendor), Langfuse tracing and cost tracking
 
 **Cloud & Platform Architecture**
 
