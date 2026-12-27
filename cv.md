@@ -9,7 +9,7 @@
 
 ## Summary
 
-Platform & AI Engineer. Wrote production software and infrastructure by hand for 25 years: Java and Spring, then cloud platforms on AWS, Kubernetes and Terraform. Now directs coding agents that write it, and builds the set-up that lets a team do the same safely: isolated runs, spending limits, written rules, review by a second model, human approval and an audit trail. Also builds LLM systems that run in production (RAG, Amazon Bedrock, evals, Langfuse) and does hands-on ISO 27001 and SOC 2 work.
+Platform & AI Engineer. Wrote production software and infrastructure by hand for 25 years: Java and Spring, then DevOps, SRE and cloud platforms on AWS, Kubernetes and Terraform. Now directs coding agents that write it, and builds the set-up that lets a team do the same safely: isolated runs, spending limits, written rules, review by a second model, human approval and an audit trail. Also builds LLM systems that run in production (RAG, Amazon Bedrock, evals, Langfuse) and makes infrastructure meet ISO 27001 and SOC 2 by building the controls in.
 
 ## How I Work: Own Projects
 
