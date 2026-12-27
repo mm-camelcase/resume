@@ -2,20 +2,29 @@
 
 ::: {custom-style="ContactRight"}
 **Email:** [mark@camelcase.email](mailto:mark@camelcase.email)  
-**Linkedin:** [www.linkedin.com/mmc](https://www.linkedin.com/in/mark-mitchell-camelcase/)  
+**LinkedIn:** [linkedin.com/in/mark-mitchell-camelcase](https://www.linkedin.com/in/mark-mitchell-camelcase/)  
 **Portfolio:** [www.camelcase.club](https://www.camelcase.club/)  
-**Github:** [github.com/mm-camelcase](https://github.com/mm-camelcase)  
+**GitHub:** [github.com/mm-camelcase](https://github.com/mm-camelcase)  
 :::
 
 ## Summary
 
 Platform & AI Engineer. Wrote production software and infrastructure by hand for 25 years: Java and Spring, then DevOps, SRE and cloud platforms on AWS, Kubernetes and Terraform. Now directs coding agents that write it, and builds the set-up that lets a team do the same safely: isolated runs, spending limits, written rules, review by a second model, human approval and an audit trail. Also builds LLM systems that run in production (RAG, Amazon Bedrock, evals, Langfuse) and makes infrastructure meet ISO 27001 and SOC 2 by building the controls in.
 
+## Own Projects
+
+- **agentgate.** A gateway that puts policy, human approval and an audit log between AI coding agents and AWS. [github.com/mm-camelcase/agentgate](https://github.com/mm-camelcase/agentgate)
+- **Code factory.** A pipeline that lets a coding agent fix one issue at a time, with written rules deciding what happens to each change. [github.com/mm-camelcase/code-factory](https://github.com/mm-camelcase/code-factory)
+- **Agent standard.** One standard for how coding agents work across my repos, with an audit that checks each repo. [github.com/mm-camelcase/agent-standards](https://github.com/mm-camelcase/agent-standards)
+
+Coding agents wrote most of the code, to my design and review.
+
 ## Technical Expertise
 
-**AI & Agentic Systems**
+**Agent Engineering & LLM Systems**
 
-- RAG pipelines (Azure Document Intelligence, vector search, LLM tool-calling), AWS Bedrock, multi-cloud AI infrastructure (AWS/Azure), LLM observability (LangFuse), agent-assisted development at scale (parallel agent orchestration)
+- Coding agents (Claude Code, Codex) with isolated runs, spending limits, review by a second vendor's model, Rego policy gates (Open Policy Agent), human approval and audit logs. Model Context Protocol (MCP) servers. Shared AGENTS.md rules
+- RAG pipelines (Azure Document Intelligence, vector search, tool calling), Amazon Bedrock, multi-cloud AI infrastructure (AWS and Azure), evals, Langfuse tracing and cost tracking
 
 **Cloud & Platform Architecture**
 
@@ -35,17 +44,17 @@ Platform & AI Engineer. Wrote production software and infrastructure by hand for
 
 **Jul 2025 – Present**
 
-Lead platform engineer, driving DevOps/SRE, AI infrastructure and security/compliance for a no-code agentic workflow platform, while also contributing as a developer on the platform's core agentic tooling. Joined pre-infrastructure and built the majority of the platform foundation, using agent-accelerated development to cover ground well beyond typical single-engineer scope.
+Lead platform engineer and developer for an AI agent product. The role is wide: the core agent tooling, the platform, DevOps and SRE, observability, security and compliance, and the set-up that lets coding agents work safely. Joined before there was a platform and built most of its foundation. Coding agents write most of the code, to my design and review.
 
 **Key Achievements:**
 
 - Designed and built the entire multi-cloud infrastructure-as-code foundation from scratch (Terraspace + Terraform modules), establishing the architectural base the platform has scaled on since
 - Built the first end-to-end automated release process: SemVer-versioned (major/minor/patch + hotfix), fully automated via GitHub Actions, Kubernetes and ArgoCD
-- Led a full security lockdown of a previously ungoverned access model — replaced scattered static keys with AWS SSO and role-based permissions across pipelines and infrastructure, including AWS Bedrock access
-- Built a full observability stack from zero visibility to fully correlated traces, logs and metrics (Grafana), enabling direct trace-to-log-to-metric navigation during incident response; extended this with LangFuse for AI agent observability, correlated back to the same trace data (v4 SDK/OTEL upgrade planned)
-- Built automated cost and error reporting used directly in CEO and executive-level meetings
+- Set up single sign-on with role-based, least-privilege access across pipelines and infrastructure, including access to Amazon Bedrock
+- Built a full observability stack from zero visibility to fully correlated traces, logs and metrics (Grafana), enabling direct trace-to-log-to-metric navigation during incident response; extended this with Langfuse for AI agent observability, correlated back to the same trace data
+- Built automated cost and error reporting that feeds weekly management reports
 - Delivered a multi-cloud RAG pipeline end-to-end — infrastructure, code and architecture — ingesting and extracting documents via Azure Document Intelligence, indexing to a vector store, and retrieving results into LLM tool calls for downstream Q&A; selected the ingestion engine via a structured, data-driven bake-off, documented and presented as a formal recommendation
-- Designed and built infrastructure for a separate invite-only platform on an isolated AWS account for a sister company, including a self-serve developer setup that lets non-technical users configure and manage their own environment by pointing an agent at a page
+- Designed and built the infrastructure for a second product on its own isolated AWS account, including a self-serve developer setup that lets non-technical users configure and manage their own environment by pointing an agent at a page
 - Documented every major architectural decision as an ADR with a risk/reward analysis, ensuring decisions were deliberately scoped to the organisation's size and stage rather than over-engineered
 
 ### Principal Engineer (Contract) — Financefair  
