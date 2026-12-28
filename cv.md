@@ -17,8 +17,6 @@ Platform & AI Engineer. Wrote production software and infrastructure by hand for
 - **Code factory.** A pipeline that lets a coding agent fix one issue at a time, with written rules deciding what happens to each change. [github.com/mm-camelcase/code-factory](https://github.com/mm-camelcase/code-factory)
 - **Agent standard.** One standard for how coding agents work across my repos, with an audit that checks each repo. [github.com/mm-camelcase/agent-standards](https://github.com/mm-camelcase/agent-standards)
 
-Coding agents wrote most of the code, to my design and review.
-
 ## Technical Expertise
 
 **Agent Engineering & LLM Systems**
